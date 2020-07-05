@@ -217,4 +217,48 @@ NEG 0, 0
 
 ## Assembler Directives
 
-(TODO)
+### Segment Directives
+
+`.text` - All input following this directive will be placed into the text segment (this is the default segment for each file)
+
+`.data` - All input following this directive will be placed into the data segment
+
+`.zero` - All input following this directive will be placed into the zero page segment. If the amount of data in the zero page segment exceeds 256 words, an error will be thrown.
+
+`.bss` - Switch to BSS segment allocation mode. In this mode labels can still be declared, but no actual data or instructions can be stored in this segment. Instead, space which will be automatically initialized to zero can be allocated by providing a positive integer.
+
+In this example, 1 word of space is allocated for `myValueA` followed by 20 words of space for for `myArrayB`. Then 4 words are allocated, but no label points to them. Finally, a single word is allocated for `myValueC`.
+```
+          .bss
+myValueA: 1
+myArrayB: 20
+          4
+myValueC: 1
+```
+
+### Global Directive
+
+Format: `.glob <LABEL1>, <LABEL2>, <LABEL3>, ... , <LABEL_LAST>`
+
+This directive will flag each of the provided labels as global allowing them to be accessed from inside other files. The `-g` command line argument can be used to declare all labels as global in which case this directive is useless.
+
+### Define Directive
+
+Format: `.define <LABEL>, <VALUE>`
+
+Label: An undefined label which will be locally defined
+Value: An integer value between 0 and 0xFFFF that will be assigned to the label
+
+### Entrypoint Directive
+
+Format: `.ent <LABEL>`
+
+Label: A label in the text segment from which program execution should begin
+
+### Word String Directive
+
+Format: `.wstr <STRING>`
+
+String: Either a single or double quoted string.
+
+Inserts the given string into the current segment where each character of the string occupies an entire word. This directive is useful if you do not want two characters packed into a single word and simplifies accessing an individual character. However, a word string will waste twice as much space as a normal string. An error will occur if the current segment is bss.
