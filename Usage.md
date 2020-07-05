@@ -195,7 +195,7 @@ STA 0, @myIndirectLabel
 
 ### Math Instructions
 
-Includes: `COM`, `NEG`, `MOV`, `INC`, `ADC`, `SUB`, `ADD, `AND`
+Includes: `COM`, `NEG`, `MOV`, `INC`, `ADC`, `SUB`, `ADD`, `AND`
 
 Format: `<INSTRUCTION>[NO LOAD] <SOURCE ACCUMULATOR>, <DESTINATION ACCUMULATOR>[, SKIP]`
 
