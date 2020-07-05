@@ -39,7 +39,7 @@ Integers can be specified in the following numerical bases and will be truncated
 * Base 10 (Decimal) - Can contain numbers `0` through `9`, and does not require a prefix, example: `1056`
 * Base 16 (Hexadecimal) - Can contain numbers `0` through `9` and letters `A` through `F` (representing values 10 to 15), should be prefixed by `0x` or `0X`, example: `0x4F5A`
 
-Strings can be specified with either single quotes `'` or double quotes `"`. A string may occupy multiple lines, in which case the line endings are included as part of the string. Double quoted strings are null-terminated (a zero value character is automatically included at the end) while single quoted strings are not. All strings are double packed, meaning that each there are two 8-bit characters per word of memory. In the two word string `AB` the least significant 8 bits `8 to 15` hold the character `A` while the most significant 8 bits `0 to 7` hold the character `B`. In the event a string contains an odd number of characters, the most significant 8 bits `0 to 7` of the final word of the string will be zero. If double packed strings are not desired, the `.wstr` directive is available.
+Strings can be specified with either single quotes `'` or double quotes `"`. A string may occupy multiple lines, in which case the line endings are included as part of the string. Double quoted strings are null-terminated (a zero value character is automatically included at the end) while single quoted strings are not. All strings are double packed, meaning that there are two 8-bit characters per word of memory. In the two word string `AB` the least significant 8 bits `8 to 15` hold the character `A` while the most significant 8 bits `0 to 7` hold the character `B`. In the event a string contains an odd number of characters, the most significant 8 bits `0 to 7` of the final word of the string will be zero. If double packed strings are not desired, the `.wstr` directive is available.
 
 The following escape sequences are recognized:
 * `\a` (`0x07`) - Bell
@@ -185,7 +185,7 @@ Accumulator: A value between 0 and 3, specifying which accumulator to load from 
 
 Indirect (Optional): The following character: `@`. (See label topic for more info)
 
-Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind from this instruction and no more than 127 words ahead of this instruction.
+Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind this instruction and no more than 127 words ahead of this instruction.
 
 Examples:
 ```
