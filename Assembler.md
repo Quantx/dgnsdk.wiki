@@ -145,7 +145,7 @@ Format: `<INSTRUCTION> [INDIRECT]<LABEL>`
 
 Indirect (Optional): The following character: `@`. (See label topic for more info)
 
-Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind from this instruction and no more than 127 words ahead of this instruction.
+Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind from this instruction and no more than 127 words ahead of this instruction. If an undefined global label is used then it is flagged as a "zero page undefined" label. This means that when this label is eventually declared, it must be a zero page label or a linking error will occur.
 
 Examples:
 ```
@@ -185,7 +185,7 @@ Accumulator: A value between 0 and 3, specifying which accumulator to load from 
 
 Indirect (Optional): The following character: `@`. (See label topic for more info)
 
-Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind this instruction and no more than 127 words ahead of this instruction.
+Label: A label declared within the zero page segment, or a label declared within the same segment as this instruction. If the label is not a zero page label, it must be no fewer than 128 words behind this instruction and no more than 127 words ahead of this instruction. If an undefined global label is used then it is flagged as a "zero page undefined" label. This means that when this label is eventually declared, it must be a zero page label or a linking error will occur.
 
 Examples:
 ```
