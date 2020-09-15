@@ -24,7 +24,7 @@ Text
 Data
 Bss
 (Any remaining free memory)
-[Top of memory: 0x8FFF]
+[Top of memory: 0x7FFF]
 ```
 
 The Text, Data, and Bss segments may be placed anywhere in memory (above 0xFF) so long as they are immediately adjacent to one another and appear in the order specified above. The assembler automatically places each segment in the lowest possible memory location starting at `0x100`, just after the zero page segment. Even if the Stack segment size and Zero Page segment size are zero, the Text segment will still appear at `0x100`.
