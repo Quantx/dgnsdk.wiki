@@ -247,6 +247,7 @@ This directive will flag each of the provided labels as global allowing them to 
 Format: `.define <LABEL>, <VALUE>`
 
 Label: An undefined label which will be locally defined
+
 Value: An integer value between 0 and 0xFFFF that will be assigned to the label
 
 ### Entrypoint Directive
