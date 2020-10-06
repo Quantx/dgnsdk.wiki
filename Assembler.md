@@ -242,14 +242,6 @@ Format: `.glob <LABEL1>, <LABEL2>, <LABEL3>, ... , <LABEL_LAST>`
 
 This directive will flag each of the provided labels as global allowing them to be accessed from inside other files. The `-g` command line argument can be used to declare all labels as global in which case this directive is useless.
 
-### Define Directive
-
-Format: `.define <LABEL>, <VALUE>`
-
-Label: An undefined label which will be locally defined
-
-Value: An integer value between 0 and 0xFFFF that will be assigned to the label
-
 ### Entrypoint Directive
 
 Format: `.ent <LABEL>`
